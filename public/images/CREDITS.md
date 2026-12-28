@@ -1,6 +1,6 @@
 # Photographs
 
-malika*.webp and clinic-*.webp are Mindshift's own photos, resized. The rest are stock, used on the service tiles.
+malika*.webp, clinic-*.webp and feedback-*.webp are Mindshift's own, resized. clinic-plants*.webp are the AI-enhanced versions from Mindshift's folder. The rest are stock, used on the service tiles.
 All stock is CC0 (public domain dedication) from Wikimedia Commons, resized, softened and warmed.
 
 - individual.webp: crop of "Living room (Unsplash).jpg", Jarosław Ceborski jarson, CC0, https://commons.wikimedia.org/wiki/File%3ALiving_room_(Unsplash).jpg

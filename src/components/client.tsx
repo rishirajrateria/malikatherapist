@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Arrow, Menu } from "./icons";
 import { context, track } from "./track";
 
-const NAV = [["#about", "About"], ["#services", "Services"], ["#fees", "Fees"], ["#areas", "Areas"], ["#contact", "Contact"]];
+const NAV = [["#about", "About"], ["#proof", "Reviews"], ["#services", "Services"], ["#fees", "Fees"], ["#contact", "Contact"]];
 
 export function Nav() {
   const [open, setOpen] = useState(false);

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Actions, Faq, JsonLd, serviceImage } from "@/components/ui";
 import { CopyPhone, Gallery, QuickForm } from "@/components/client";
 import { Booking } from "@/components/booking";
-import { CITIES, LOCALITIES } from "@/content/places";
+import { LOCALITIES } from "@/content/places";
 import { SERVICES } from "@/content/services";
 import { getGallery, mediaUrl } from "@/lib/media";
 import { pageMeta, schema } from "@/lib/seo";
@@ -11,19 +11,19 @@ import { getSettings, prettyPhone } from "@/lib/settings";
 export const revalidate = 3600;
 export const metadata = pageMeta;
 
-const CLINIC: [string, number, number, string][] = [
-  ["clinic-room", 1600, 1200, "The counselling room, with a sofa, chair and small table"],
-  ["clinic-sofa", 1280, 960, "The sofa in the counselling room"],
-  ["clinic-table", 1179, 1534, "Notebooks and dried flowers on the table in the counselling room"],
+const CLINIC: { file: string; w: number; h: number; alt: string }[] = [
+  { file: "clinic-plants-sofa", w: 1448, h: 540, alt: "Sofa, indoor plant and curtains in the counselling room" },
+  { file: "clinic-plants", w: 1448, h: 540, alt: "The counselling room with a sofa, chair, table and indoor plant" },
+  { file: "clinic-table", w: 1179, h: 1534, alt: "Notebooks and dried flowers on the table in the counselling room" },
 ];
-/** Excerpts, word for word, from messages clients sent. No names are published. */
-const FEEDBACK = [
-  "I felt surprisingly comfortable opening up to her about deep seated issues and insecurities.",
-  "I am beginning to feel less burdened by my emotions, that previously overwhelmed me.",
-  "She listens to me attentively and it makes me feel heard.",
-  "I do not know after how many months I slept peacefully. It’s like finding clarity. I feel happy about myself and the relationship.",
-  "I now understand why patterns were repeating in my life, I have come to terms with my past and most importantly have the tools to manage these feelings and situations much better in the future.",
-  "Many a things which we are not aware that was harming our relationship came in light, we worked on it and things are in positive direction",
+/** Screenshots of messages clients sent. No names or numbers appear in them. */
+const PROOF: [number, number, string][] = [
+  [800, 1035, "I came to counsellor Malika at my lowest point. From the first session it is evident that she truly cares. I now understand why patterns were repeating in my life and have the tools to manage these feelings. I will always be grateful to Malika."],
+  [800, 1042, "I felt surprisingly comfortable opening up to her about deep seated issues and insecurities. A truly refreshing and impactful experience so far."],
+  [800, 320, "I do not know after how many months I slept peacefully. It is like finding clarity. Very happy to have found Malika."],
+  [800, 491, "I wanted to share my progress with you. I started focusing on my goals and started studying. Thank you so much for taking out time."],
+  [800, 438, "Many things that were harming our relationship came to light. We worked on them and things are going in a positive direction."],
+  [800, 372, "I will always be grateful to Malika and would recommend her to anyone thinking about taking their first step in counselling."],
 ];
 const SUPPORT = ["Stress", "Anxiety", "Relationship issues", "Emotional challenges", "Work-life concerns", "Personal growth"];
 const WORKSHOPS = ["Emotional well-being", "Communication", "Stress management", "Healthy workplace relationships"];
@@ -74,6 +74,22 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="section tint" id="proof" data-zone="feedback">
+        <div className="wrap">
+          <div className="head"><h2>Why people trust Malika</h2></div>
+          <div className="trust">
+            <div className="glass"><strong>5+ years</strong><p>of experience in counselling and emotional wellness</p></div>
+            <div className="glass"><strong>Her own clinic</strong><p><a className="link" href={s.mapUrl} target="_blank" rel="noopener" data-track="map">Rama Complex, Kunraghat, Gorakhpur</a></p></div>
+            <div className="glass"><strong>Groups and workshops</strong><p>Interactive sessions on well-being, communication and stress</p></div>
+          </div>
+          <h3 style={{ margin: "48px 0 20px" }}>Real messages from her clients</h3>
+          <div className="proof">
+            {PROOF.map(([w, h, alt], i) => <Image key={i} src={`/images/feedback-${i + 1}.webp`} alt={`Client message, in short: ${alt}`} width={w} height={h} sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 400px" />)}
+          </div>
+          <p className="soft small" style={{ marginTop: 8 }}>Screenshots of messages sent by clients. No names are shown. Everyone&apos;s experience is different.</p>
+        </div>
+      </section>
+
       <section className="section tight" id="services" data-zone="service tiles">
         <div className="wrap">
           <div className="head"><h2>What can we help with?</h2></div>
@@ -114,16 +130,8 @@ export default async function Home() {
         <Gallery label="Photo gallery. Scroll sideways to see more.">
           {gallery.length
             ? gallery.map((g) => <li key={g.id}><Image src={mediaUrl(g.id)} alt={g.alt} width={g.width} height={g.height} sizes="(max-width: 700px) 84vw, 640px" /></li>)
-            : CLINIC.map(([f, w, h, alt]) => <li key={f}><Image src={`/images/${f}.webp`} alt={alt} width={w} height={h} sizes="(max-width: 700px) 84vw, 800px" /></li>)}
+            : CLINIC.map((c) => <li key={c.file} className={c.w > c.h ? "wide" : undefined}><Image src={`/images/${c.file}.webp`} alt={c.alt} width={c.w} height={c.h} sizes="(max-width: 700px) 86vw, 960px" /></li>)}
         </Gallery>
-      </section>
-
-      <section className="section tint" data-zone="feedback">
-        <div className="wrap">
-          <div className="head"><h2>What clients say</h2></div>
-          <div className="quotes">{FEEDBACK.map((q) => <blockquote key={q} className="glass"><p>“{q}”</p></blockquote>)}</div>
-          <p className="soft small" style={{ marginTop: 20 }}>Excerpts from messages sent by clients. Names are left out. Everyone&apos;s experience is different.</p>
-        </div>
       </section>
 
       <section className="section" id="fees" data-zone="fees">
@@ -152,13 +160,11 @@ export default async function Home() {
       <section className="section" id="areas" data-zone="areas">
         <div className="wrap two">
           <div>
-            <h2>Counselling in Gorakhpur and nearby cities</h2>
-            <p className="soft" style={{ marginTop: 16 }}>The clinic is in Kunraghat, Gorakhpur. Online sessions are available if you live further away.</p>
+            <h2>Counselling in Gorakhpur</h2>
+            <p className="soft" style={{ marginTop: 16 }}>The clinic is in Kunraghat, for people across Gorakhpur.</p>
           </div>
           <div>
-            <h3>Cities</h3>
-            <ul className="chips" style={{ margin: "14px 0 28px" }}>{CITIES.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
-            <h3>Localities in Gorakhpur</h3>
+            <h3>Localities we serve</h3>
             <ul className="chips" style={{ marginTop: 14 }}>{LOCALITIES.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
           </div>
         </div>
@@ -167,7 +173,7 @@ export default async function Home() {
       <section className="section tight"><div className="wrap"><Faq items={faqs} /></div></section>
 
       <section className="banner full" id="contact" data-zone="closing banner">
-        <Image src={s.clinicImage || "/images/clinic-room.webp"} alt="The Mindshift counselling room in Gorakhpur" fill sizes="100vw" />
+        <Image src={s.clinicImage || "/images/clinic-plants.webp"} alt="The Mindshift counselling room in Gorakhpur" fill sizes="100vw" />
         <div className="wrap banner-grid">
           <div>
             <h2>Come as you are. We will take it from there.</h2>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CITIES, LOCALITIES } from "@/content/places";
+import { LOCALITIES } from "@/content/places";
 import { SERVICES } from "@/content/services";
 import type { Settings } from "./defaults";
 import { abs, COUNSELLOR, NAME, SITE_URL } from "./site";
@@ -27,7 +27,7 @@ export function schema(s: Settings, faqs: { q: string; a: string }[]) {
       "@id": business,
       name: "Mindshift Counselling & Well-being",
       url: SITE_URL,
-      image: abs(s.clinicImage || s.heroImage || "/images/clinic-room.webp"),
+      image: abs(s.clinicImage || s.heroImage || "/images/clinic-plants.webp"),
       telephone: s.phone,
       email: s.publicEmail || undefined,
       address: { "@type": "PostalAddress", streetAddress: s.addressLine, addressLocality: s.locality, addressRegion: "Uttar Pradesh", postalCode: s.postalCode, addressCountry: "IN" },
@@ -35,7 +35,7 @@ export function schema(s: Settings, faqs: { q: string; a: string }[]) {
       hasMap: s.mapUrl || undefined,
       priceRange: `₹${Math.min(s.priceClinic, s.priceOnline)}-₹${Math.max(s.priceClinic, s.priceOnline)}`,
       openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: s.days.map((d) => DAY[d]), opens: s.open, closes: s.close }],
-      areaServed: [...CITIES.map((name) => ({ "@type": "City", name })), ...LOCALITIES.map((l) => ({ "@type": "Place", name: `${l}, Gorakhpur` }))],
+      areaServed: [{ "@type": "City", name: "Gorakhpur" }, ...LOCALITIES.map((l) => ({ "@type": "Place", name: `${l}, Gorakhpur` }))],
       employee: { "@id": person },
       sameAs: [s.instagram, s.facebook].filter(Boolean),
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Counselling and well-being", itemListElement: SERVICES.map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x.name } })) },

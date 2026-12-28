@@ -312,7 +312,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-pic img { object-position: 50% 30%; }
 .split .pic img { object-position: 50% 45%; }
 
-/* Client feedback */
-.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
-.quotes blockquote { margin: 0; padding: clamp(22px, 2.4vw, 32px); font-size: 1.15rem; line-height: 1.5; }
-@media (max-width: 900px) { .quotes { grid-template-columns: 1fr; } }
+/* Wide clinic photos keep their whole width */
+.gallery li.wide { height: auto; align-self: center; }
+.gallery li.wide img { width: min(86vw, 960px); max-width: none; height: auto; }
+
+/* Proof */
+.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.trust > div { padding: clamp(22px, 2.4vw, 32px); }
+.trust strong { display: block; font-family: var(--serif); font-weight: 450; font-size: 1.7rem; line-height: 1.2; color: var(--sage); margin-bottom: 8px; }
+.proof { columns: 3; column-gap: clamp(12px, 1.6vw, 22px); }
+.proof img { width: 100%; height: auto; margin-bottom: clamp(12px, 1.6vw, 22px); break-inside: avoid; border-radius: 22px; box-shadow: var(--lift); }
+@media (max-width: 900px) { .trust { grid-template-columns: 1fr; } .proof { columns: 2; } }
+@media (max-width: 640px) { .proof { columns: 1; } }
+@media (max-width: 640px) { .gallery li.wide img { height: 320px; width: 86vw; object-fit: cover; } .gallery li.wide:first-child img { object-position: 25% 50%; } }

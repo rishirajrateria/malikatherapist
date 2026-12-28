@@ -33,5 +33,5 @@ Use "Counselling & Well-being". Do not use "Counselling and Mental Health" or "O
 ## Where things are
 
 - `src/app/(site)/page.tsx`: the page text
-- `src/content/`: services, cities and localities
+- `src/content/`: services and Gorakhpur localities
 - `src/lib/defaults.ts`: launch values (phone, address, fees, hours). Admin > Settings overrides them.
