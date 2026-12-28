@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Arrow, Menu } from "./icons";
 import { context, track } from "./track";
 
-const NAV = [["#about", "About"], ["#proof", "Reviews"], ["#services", "Services"], ["#fees", "Fees"], ["#contact", "Contact"]];
+const NAV = [["#about", "About"], ["#services", "Services"], ["#fees", "Fees"], ["#contact", "Contact"], ["#reviews", "Reviews"]];
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -37,15 +37,15 @@ export function CopyPhone({ number, children }: { number: string; children: Reac
   );
 }
 
-export function Gallery({ children, label }: { children: React.ReactNode; label: string }) {
+export function Gallery({ children, label, className = "" }: { children: React.ReactNode; label: string; className?: string }) {
   const ref = useRef<HTMLUListElement>(null);
   const go = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   return (
     <>
-      <ul className="gallery" ref={ref} tabIndex={0} aria-label={label}>{children}</ul>
+      <ul className={`gallery ${className}`} ref={ref} tabIndex={0} aria-label={label}>{children}</ul>
       <div className="wrap btns" style={{ marginTop: 24 }}>
-        <button className="round" aria-label="Previous pictures" onClick={() => go(-1)}><Arrow left /></button>
-        <button className="round" aria-label="Next pictures" onClick={() => go(1)}><Arrow /></button>
+        <button className="round" aria-label="Previous" onClick={() => go(-1)}><Arrow left /></button>
+        <button className="round" aria-label="Next" onClick={() => go(1)}><Arrow /></button>
       </div>
     </>
   );

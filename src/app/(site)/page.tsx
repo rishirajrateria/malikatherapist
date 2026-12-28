@@ -16,14 +16,17 @@ const CLINIC: { file: string; w: number; h: number; alt: string }[] = [
   { file: "clinic-plants", w: 1448, h: 540, alt: "The counselling room with a sofa, chair, table and indoor plant" },
   { file: "clinic-table", w: 1179, h: 1534, alt: "Notebooks and dried flowers on the table in the counselling room" },
 ];
-/** Screenshots of messages clients sent. No names or numbers appear in them. */
-const PROOF: [number, number, string][] = [
-  [800, 1035, "I came to counsellor Malika at my lowest point. From the first session it is evident that she truly cares. I now understand why patterns were repeating in my life and have the tools to manage these feelings. I will always be grateful to Malika."],
-  [800, 1042, "I felt surprisingly comfortable opening up to her about deep seated issues and insecurities. A truly refreshing and impactful experience so far."],
-  [800, 320, "I do not know after how many months I slept peacefully. It is like finding clarity. Very happy to have found Malika."],
-  [800, 491, "I wanted to share my progress with you. I started focusing on my goals and started studying. Thank you so much for taking out time."],
-  [800, 438, "Many things that were harming our relationship came to light. We worked on them and things are going in a positive direction."],
-  [800, 372, "I will always be grateful to Malika and would recommend her to anyone thinking about taking their first step in counselling."],
+/**
+ * Messages clients sent. `quote` is copied word for word from the screenshot
+ * feedback-{n}.webp, which holds the full message and no name or number.
+ */
+const REVIEWS: { quote: string; w: number; h: number }[] = [
+  { quote: "From the first session it is evident that she truly cares.", w: 800, h: 1035 },
+  { quote: "I felt surprisingly comfortable opening up to her about deep seated issues and insecurities.", w: 800, h: 1042 },
+  { quote: "I do not know after how many months I slept peacefully. It’s like finding clarity.", w: 800, h: 320 },
+  { quote: "I started focusing on my goals and started studying.", w: 800, h: 491 },
+  { quote: "We worked on it and things are in positive direction", w: 800, h: 439 },
+  { quote: "I will always be grateful to Malika and would recommend her to anyone who is thinking about taking their first step in counselling.", w: 800, h: 371 },
 ];
 const SUPPORT = ["Stress", "Anxiety", "Relationship issues", "Emotional challenges", "Work-life concerns", "Personal growth"];
 export default async function Home() {
@@ -64,16 +67,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section tint" id="proof" data-zone="feedback">
-        <div className="wrap">
-          <div className="head"><h2>What clients say</h2></div>
-          <div className="proof">
-            {PROOF.map(([w, h, alt], i) => <Image key={i} src={`/images/feedback-${i + 1}.webp`} alt={`Client message, in short: ${alt}`} width={w} height={h} sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 400px" />)}
-          </div>
-          <p className="soft small" style={{ marginTop: 8 }}>Screenshots of messages sent by clients. No names are shown. Everyone&apos;s experience is different.</p>
-        </div>
-      </section>
-
       <section className="section tight" id="services" data-zone="service tiles">
         <div className="wrap">
           <div className="head"><h2>What can we help with?</h2></div>
@@ -85,17 +78,6 @@ export default async function Home() {
               </a>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="head"><h2>How it works</h2></div>
-          <ol className="path">
-            <li>Book a time, or leave your number and we will call.</li>
-            <li>Meet at the Gorakhpur clinic, or online from home.</li>
-            <li>Talk things through, at your pace, in a supportive space.</li>
-          </ol>
         </div>
       </section>
 
@@ -157,6 +139,28 @@ export default async function Home() {
           </div>
           <QuickForm services={services} />
         </div>
+      </section>
+
+      <section className="section" id="reviews" data-zone="feedback">
+        <div className="wrap head">
+          <div>
+            <h2>What clients say</h2>
+            <p className="soft" style={{ marginTop: 12 }}>In their own words. Open any card to see the original message.</p>
+          </div>
+        </div>
+        <Gallery className="reviews" label="Client messages. Scroll sideways to see more.">
+          {REVIEWS.map((r, i) => (
+            <li key={r.quote} className="review glass">
+              <blockquote><p>{r.quote}</p></blockquote>
+              <button type="button" className="link-btn" popoverTarget={`message-${i + 1}`}>See the original message</button>
+              <div id={`message-${i + 1}`} popover="auto" className="message">
+                <button type="button" className="btn ghost" popoverTarget={`message-${i + 1}`} popoverTargetAction="hide">Close</button>
+                <Image src={`/images/feedback-${i + 1}.webp`} alt="Screenshot of the client's full message" width={r.w} height={r.h} sizes="(max-width: 600px) 92vw, 520px" />
+              </div>
+            </li>
+          ))}
+        </Gallery>
+        <div className="wrap"><p className="soft small" style={{ marginTop: 20 }}>Messages sent by clients. No names are shown. Everyone&apos;s experience is different.</p></div>
       </section>
     </>
   );
