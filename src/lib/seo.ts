@@ -27,7 +27,7 @@ export function schema(s: Settings, faqs: { q: string; a: string }[]) {
       "@id": business,
       name: "Mindshift Counselling & Well-being",
       url: SITE_URL,
-      image: abs(s.clinicImage || s.heroImage || "/images/clinic.webp"),
+      image: abs(s.clinicImage || s.heroImage || "/images/clinic-room.webp"),
       telephone: s.phone,
       email: s.publicEmail || undefined,
       address: { "@type": "PostalAddress", streetAddress: s.addressLine, addressLocality: s.locality, addressRegion: "Uttar Pradesh", postalCode: s.postalCode, addressCountry: "IN" },

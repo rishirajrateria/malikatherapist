@@ -39,7 +39,6 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const todo = [
     !emailReady() && "New leads are saved here but not emailed yet. Add RESEND_API_KEY and EMAIL_FROM on the server.",
     emailReady() && !set.leadEmail && !process.env.LEAD_EMAIL && <>Add the email address that should receive leads in <Link className="link" href="/admin/settings">Settings</Link>.</>,
-    !set.heroImage && <>The page has no photo of Malika yet. Upload one in <Link className="link" href="/admin/media">Photos</Link> and use it as the hero.</>,
   ].filter(Boolean);
   return (
     <>

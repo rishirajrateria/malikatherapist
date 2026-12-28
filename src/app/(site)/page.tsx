@@ -11,7 +11,20 @@ import { getSettings, prettyPhone } from "@/lib/settings";
 export const revalidate = 3600;
 export const metadata = pageMeta;
 
-const FALLBACK = ["individual", "health", "couple", "career", "personality", "teen"];
+const CLINIC: [string, number, number, string][] = [
+  ["clinic-room", 1600, 1200, "The counselling room, with a sofa, chair and small table"],
+  ["clinic-sofa", 1280, 960, "The sofa in the counselling room"],
+  ["clinic-table", 1179, 1534, "Notebooks and dried flowers on the table in the counselling room"],
+];
+/** Excerpts, word for word, from messages clients sent. No names are published. */
+const FEEDBACK = [
+  "I felt surprisingly comfortable opening up to her about deep seated issues and insecurities.",
+  "I am beginning to feel less burdened by my emotions, that previously overwhelmed me.",
+  "She listens to me attentively and it makes me feel heard.",
+  "I do not know after how many months I slept peacefully. It’s like finding clarity. I feel happy about myself and the relationship.",
+  "I now understand why patterns were repeating in my life, I have come to terms with my past and most importantly have the tools to manage these feelings and situations much better in the future.",
+  "Many a things which we are not aware that was harming our relationship came in light, we worked on it and things are in positive direction",
+];
 const SUPPORT = ["Stress", "Anxiety", "Relationship issues", "Emotional challenges", "Work-life concerns", "Personal growth"];
 const WORKSHOPS = ["Emotional well-being", "Communication", "Stress management", "Healthy workplace relationships"];
 
@@ -40,7 +53,7 @@ export default async function Home() {
           <Actions s={s} />
         </div>
         <div className="hero-pic">
-          <div><Image src={s.heroImage || "/images/clinic.webp"} alt={s.heroImage ? "Malika Vasudeva, Well-being Counsellor" : ""} fill priority sizes="(max-width: 860px) 100vw, 45vw" /></div>
+          <div><Image src={s.heroImage || "/images/malika.webp"} alt="Malika Vasudeva, Well-being Counsellor" fill priority sizes="(max-width: 860px) 100vw, 45vw" /></div>
         </div>
       </section>
 
@@ -57,7 +70,7 @@ export default async function Home() {
             <p>She supports individuals dealing with:</p>
             <ul className="chips" style={{ marginTop: 16 }}>{SUPPORT.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
           </div>
-          <div className="pic"><Image src={s.aboutImage || "/images/individual.webp"} alt={s.aboutImage ? "Malika Vasudeva" : ""} width={900} height={900} sizes="(max-width: 860px) 100vw, 40vw" /></div>
+          <div className="pic"><Image src={s.aboutImage || "/images/malika-garden.webp"} alt="Malika Vasudeva" width={900} height={1106} sizes="(max-width: 860px) 100vw, 40vw" /></div>
         </div>
       </section>
 
@@ -97,12 +110,20 @@ export default async function Home() {
       </section>
 
       <section className="section tight" data-zone="gallery">
-        <div className="wrap head"><h2>{gallery.length ? "Moments from Mindshift" : "A calm place to talk"}</h2></div>
+        <div className="wrap head"><h2>{gallery.length ? "Moments from Mindshift" : "Inside the clinic"}</h2></div>
         <Gallery label="Photo gallery. Scroll sideways to see more.">
           {gallery.length
             ? gallery.map((g) => <li key={g.id}><Image src={mediaUrl(g.id)} alt={g.alt} width={g.width} height={g.height} sizes="(max-width: 700px) 84vw, 640px" /></li>)
-            : FALLBACK.map((f) => <li key={f}><Image src={`/images/${f}.webp`} alt="" width={720} height={480} sizes="(max-width: 700px) 84vw, 720px" /></li>)}
+            : CLINIC.map(([f, w, h, alt]) => <li key={f}><Image src={`/images/${f}.webp`} alt={alt} width={w} height={h} sizes="(max-width: 700px) 84vw, 800px" /></li>)}
         </Gallery>
+      </section>
+
+      <section className="section tint" data-zone="feedback">
+        <div className="wrap">
+          <div className="head"><h2>What clients say</h2></div>
+          <div className="quotes">{FEEDBACK.map((q) => <blockquote key={q} className="glass"><p>“{q}”</p></blockquote>)}</div>
+          <p className="soft small" style={{ marginTop: 20 }}>Excerpts from messages sent by clients. Names are left out. Everyone&apos;s experience is different.</p>
+        </div>
       </section>
 
       <section className="section" id="fees" data-zone="fees">
@@ -146,7 +167,7 @@ export default async function Home() {
       <section className="section tight"><div className="wrap"><Faq items={faqs} /></div></section>
 
       <section className="banner full" id="contact" data-zone="closing banner">
-        <Image src={s.clinicImage || "/images/clinic.webp"} alt={s.clinicImage ? "The Mindshift counselling clinic in Gorakhpur" : ""} fill sizes="100vw" />
+        <Image src={s.clinicImage || "/images/clinic-room.webp"} alt="The Mindshift counselling room in Gorakhpur" fill sizes="100vw" />
         <div className="wrap banner-grid">
           <div>
             <h2>Come as you are. We will take it from there.</h2>

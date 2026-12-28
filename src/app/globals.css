@@ -307,3 +307,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Six services sit as two even rows of three */
 #services .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { #services .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Portraits keep the face in frame */
+.hero-pic img { object-position: 50% 30%; }
+.split .pic img { object-position: 50% 45%; }
+
+/* Client feedback */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.quotes blockquote { margin: 0; padding: clamp(22px, 2.4vw, 32px); font-size: 1.15rem; line-height: 1.5; }
+@media (max-width: 900px) { .quotes { grid-template-columns: 1fr; } }
