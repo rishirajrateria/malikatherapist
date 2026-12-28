@@ -55,7 +55,7 @@ export default async function Calendar({ searchParams }: { searchParams: Promise
             <div className="f"><label htmlFor="b-to">Until (same day if empty)</label><input id="b-to" name="to" type="date" /></div>
             <div className="f"><label htmlFor="b-start">Start time</label><input id="b-start" name="start" type="time" /></div>
             <div className="f"><label htmlFor="b-end">End time</label><input id="b-end" name="end" type="time" /></div>
-            <div className="f"><label htmlFor="b-reason">Reason (only you see this)</label><input id="b-reason" name="reason" placeholder="Holiday, workshop" /></div>
+            <div className="f"><label htmlFor="b-reason">Reason (only you see this)</label><input id="b-reason" name="reason" placeholder="Holiday, travel" /></div>
           </div>
           <p className="hint">Leave the times empty to close the whole day. Weekly hours and days are in <Link className="link" href="/admin/settings#hours">Settings</Link>.</p>
         </ActionForm>

@@ -26,8 +26,6 @@ const PROOF: [number, number, string][] = [
   [800, 372, "I will always be grateful to Malika and would recommend her to anyone thinking about taking their first step in counselling."],
 ];
 const SUPPORT = ["Stress", "Anxiety", "Relationship issues", "Emotional challenges", "Work-life concerns", "Personal growth"];
-const WORKSHOPS = ["Emotional well-being", "Communication", "Stress management", "Healthy workplace relationships"];
-
 export default async function Home() {
   const [s, gallery] = await Promise.all([getSettings(), getGallery()]);
   const wins = s.achievements.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]);
@@ -39,7 +37,6 @@ export default async function Home() {
     { q: "What are the session fees?", a: `An in-person counselling session is ₹${s.priceClinic}. An online counselling session is ₹${s.priceOnline}.` },
     { q: "Where is the clinic?", a: `${s.addressLine}, ${s.locality} ${s.postalCode}, Uttar Pradesh.` },
     { q: "Do you offer online sessions?", a: "Yes. You can choose an online counselling session when you book." },
-    { q: "Do you run workshops or group sessions?", a: "Yes. Interactive group sessions and workshops on emotional well-being, communication, stress management and building healthy workplace relationships. Call or send a WhatsApp message to plan one." },
     { q: "Which service should I choose?", a: "You do not need to know. Choose \"I don't know yet\" when you book or ask for a call back, and we will work it out together." },
   ];
   const services: [string, string][] = SERVICES.map((x) => [x.slug, x.name]);
@@ -80,7 +77,7 @@ export default async function Home() {
           <div className="trust">
             <div className="glass"><strong>5+ years</strong><p>of experience in counselling and emotional wellness</p></div>
             <div className="glass"><strong>Her own clinic</strong><p><a className="link" href={s.mapUrl} target="_blank" rel="noopener" data-track="map">Rama Complex, Kunraghat, Gorakhpur</a></p></div>
-            <div className="glass"><strong>Groups and workshops</strong><p>Interactive sessions on well-being, communication and stress</p></div>
+            <div className="glass"><strong>Clear fees</strong><p>₹{s.priceClinic} in person and ₹{s.priceOnline} online, per session</p></div>
           </div>
           <h3 style={{ margin: "48px 0 20px" }}>Real messages from her clients</h3>
           <div className="proof">
@@ -112,16 +109,6 @@ export default async function Home() {
             <li>Meet at the Gorakhpur clinic, or online from home.</li>
             <li>Talk things through, at your pace, in a supportive space.</li>
           </ol>
-        </div>
-      </section>
-
-      <section className="section tint" data-zone="workshops">
-        <div className="wrap two even">
-          <div>
-            <h2>Group sessions and workshops</h2>
-            <p className="soft" style={{ marginTop: 16 }}>Interactive sessions for groups and teams. Send a message to plan one.</p>
-          </div>
-          <ul className="chips">{WORKSHOPS.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
         </div>
       </section>
 
