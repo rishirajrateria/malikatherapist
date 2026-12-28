@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><style>.float{animation:float 5s ease-in-out infinite alternate}
+.float2{animation:float 6.5s ease-in-out -2s infinite alternate}
+.breathe{animation:breathe 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.beat{animation:beat 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sway{animation:sway 4.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.spin{animation:spin 16s linear infinite;transform-box:fill-box;transform-origin:center}
+.draw{stroke-dasharray:14 12;animation:draw 3s linear infinite}
+.tip{animation:tip 6s ease-in-out infinite alternate;transform-origin:200px 122px}
+.pan-l{animation:panl 6s ease-in-out infinite alternate}
+.pan-r{animation:panr 6s ease-in-out infinite alternate}
+.wing{animation:wing .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{to{stroke-dashoffset:-52}}
+@keyframes tip{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes panl{from{transform:translateY(13px)}to{transform:translateY(-13px)}}
+@keyframes panr{from{transform:translateY(-13px)}to{transform:translateY(13px)}}
+@keyframes wing{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe4ee"/><stop offset="1" stop-color="#f7efe4"/></linearGradient></defs><rect width="400" height="400" fill="url(#bg)"/><g transform="translate(10 -22) scale(.95)"><circle class="breathe" cx="276" cy="140" r="112" fill="#f6dcb4"/><path d="M-30 272Q20 246 80 240Q160 232 230 248T430 224V450H-30Z" fill="#cddfd3"/><path d="M60 450C90 320 250 316 262 236h34C300 330 180 350 204 450Z" fill="#fbf7f0"/><rect x="246" y="118" width="66" height="122" rx="33" fill="#41625a"/><rect x="256" y="130" width="46" height="110" rx="23" fill="#ffe9b8"/><g class="float"><path d="M112 250l-12 36M136 250l20 32" stroke="#2d3633" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M80 258C80 182 97.6 162 124 162C150.4 162 168 182 168 258Z" fill="#c9686a"/><path d="M86 118C80 66 168 66 162 118C164 146 176 168 164 178L84 178C72 168 84 146 86 118Z" fill="#33261f"/><rect x="115" y="138" width="18" height="26" rx="8" fill="#b97c58"/><circle cx="124" cy="120" r="30" fill="#c98f6b"/><path d="M93 116C96 80 148 76 155 114C134 110 122 102 118 92C114 106 104 113 93 116Z" fill="#33261f"/><circle cx="115" cy="120" r="3.2" fill="#2d3633"/><circle cx="133" cy="120" r="3.2" fill="#2d3633"/><path d="M116 133q8 7 16 0" fill="none" stroke="#2d3633" stroke-width="3" stroke-linecap="round"/><rect x="72" y="188" width="34" height="50" rx="13" fill="#d68a2e"/><path d="M148 196Q170 226 182 222" fill="none" stroke="#c9686a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="184" cy="222" r="11" fill="#c98f6b"/></g><g transform="translate(206 82)"><g class="float"><g class="wing"><path d="M0 0C-4-24-32-24-24-4C-32 14-8 18 0 0C8 18 32 14 24-4C32-24 4-24 0 0Z" fill="#d68a2e"/></g><rect x="-2" y="-10" width="4" height="22" rx="2" fill="#2d3633"/></g></g><g transform="translate(74 70)"><g class="float2"><g class="wing"><path d="M0 0C-4-24-32-24-24-4C-32 14-8 18 0 0C8 18 32 14 24-4C32-24 4-24 0 0Z" fill="#8fae9f"/></g><rect x="-2" y="-10" width="4" height="22" rx="2" fill="#2d3633"/></g></g></g></svg>

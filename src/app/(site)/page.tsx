@@ -73,7 +73,7 @@ export default async function Home() {
           <div className="tiles">
             {SERVICES.map((x) => (
               <a key={x.slug} href="#book" data-service={x.slug} className="tile rise">
-                <Image src={serviceImage(s, x.slug)} alt="" width={640} height={640} sizes="(max-width: 640px) 50vw, (max-width: 1000px) 33vw, 400px" />
+                <Image src={serviceImage(s, x.slug)} unoptimized={serviceImage(s, x.slug).endsWith(".svg")} alt="" width={640} height={640} sizes="(max-width: 640px) 50vw, (max-width: 1000px) 33vw, 400px" />
                 <span>{x.name}</span>
               </a>
             ))}

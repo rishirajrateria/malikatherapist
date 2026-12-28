@@ -318,3 +318,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .message::backdrop { background: rgb(35 42 39 / .55); }
 .message img { width: 100%; height: auto; max-width: none; border-radius: 18px; }
 .message .btn { display: flex; margin: 0 0 12px auto; min-height: 44px; }
+/* On phones the name sits under the drawing, so it never covers it */
+@media (max-width: 640px) {
+  #services .tile { aspect-ratio: auto; display: flex; flex-direction: column; }
+  #services .tile img { height: auto; aspect-ratio: 1 / .82; object-position: 50% 0; }
+  #services .tile span { position: static; flex: 1; margin: 8px; }
+}
