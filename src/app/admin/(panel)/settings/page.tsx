@@ -35,8 +35,6 @@ export default async function Settings() {
           <div className="grid">{t("slotMinutes", "Session length (minutes)", { type: "number" })}{t("gapMinutes", "Gap between sessions (minutes)", { type: "number" })}{t("noticeHours", "Shortest notice (hours)", { type: "number" })}{t("daysAhead", "Bookable days ahead", { type: "number" })}</div>
           <h2>Fees</h2>
           <div className="grid">{t("priceClinic", "In-person session (₹)", { type: "number" })}{t("priceOnline", "Online session (₹)", { type: "number" })}</div>
-          <h2>Page content</h2>
-          <div className="f"><label htmlFor="achievements">Achievements</label><textarea id="achievements" name="achievements" rows={7} defaultValue={s.achievements} /><small>One per line: title, then a | sign, then a detail. These scroll across the page.</small></div>
           <h2>Search engines</h2>
           <div className="grid">{t("googleVerification", "Google Search Console code")}{t("bingVerification", "Bing Webmaster code")}</div>
         </ActionForm>

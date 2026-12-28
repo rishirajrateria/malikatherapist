@@ -120,17 +120,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero .btn:first-child { grid-column: 1 / -1; }
 }
 
-/* Achievements: moves right to left */
-.marquee { overflow: hidden; padding-block: 26px; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: slide var(--dur, 60s) linear infinite; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-.marquee ul { display: flex; margin: 0; padding: 0; list-style: none; }
-.marquee li { margin: 6px 14px 14px 0; padding: 18px 30px; border-radius: 24px; background: var(--glass); box-shadow: var(--edge), 0 10px 22px -14px rgb(70 74 62 / .3); line-height: 1.35; white-space: nowrap; }
-.marquee strong { display: block; font-weight: 520; font-size: 1.12rem; }
-.marquee li span { color: var(--soft); }
-
-@keyframes slide { to { transform: translateX(-50%); } }
-
 /* Service tiles */
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
 .tile { position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate; border-radius: clamp(20px, 2.4vw, 34px); background: var(--mist); color: var(--ink); text-decoration: none; box-shadow: var(--lift); transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s; }
@@ -288,12 +277,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes float-in { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee { overflow-x: auto; } .marquee-track { animation: none; } .marquee-track ul + ul { display: none; }
   * { transition: none !important; }
 }
 /* Anyone who asks their device for less see-through gets solid panels. */
 @media (prefers-reduced-transparency: reduce) {
-  .header .wrap, .quick, .tint::before, .faq details, .steps li, .fee, .cal, .marquee li { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .header .wrap, .quick, .tint::before, .faq details, .steps li, .fee, .cal { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media print { .stick, .header, .banner { display: none; } }
 
@@ -317,11 +305,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gallery li.wide img { width: min(86vw, 960px); max-width: none; height: auto; }
 
 /* Proof */
-.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
-.trust > div { padding: clamp(22px, 2.4vw, 32px); }
-.trust strong { display: block; font-family: var(--serif); font-weight: 450; font-size: 1.7rem; line-height: 1.2; color: var(--sage); margin-bottom: 8px; }
 .proof { columns: 3; column-gap: clamp(12px, 1.6vw, 22px); }
 .proof img { width: 100%; height: auto; margin-bottom: clamp(12px, 1.6vw, 22px); break-inside: avoid; border-radius: 22px; box-shadow: var(--lift); }
-@media (max-width: 900px) { .trust { grid-template-columns: 1fr; } .proof { columns: 2; } }
+@media (max-width: 900px) { .proof { columns: 2; } }
 @media (max-width: 640px) { .proof { columns: 1; } }
 @media (max-width: 640px) { .gallery li.wide img { height: 320px; width: 86vw; object-fit: cover; } .gallery li.wide:first-child img { object-position: 25% 50%; } }
+
+.exp { justify-self: start; padding: 9px 20px; border-radius: 22px; background: var(--glass); box-shadow: var(--edge), 0 0 0 1px rgb(65 98 90 / .14); font-weight: 550; color: var(--sage); }

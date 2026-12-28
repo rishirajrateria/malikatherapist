@@ -28,12 +28,8 @@ const PROOF: [number, number, string][] = [
 const SUPPORT = ["Stress", "Anxiety", "Relationship issues", "Emotional challenges", "Work-life concerns", "Personal growth"];
 export default async function Home() {
   const [s, gallery] = await Promise.all([getSettings(), getGallery()]);
-  const wins = s.achievements.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]);
-  const list = (hidden = false) => (
-    <ul aria-hidden={hidden || undefined}>{wins.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}</ul>
-  );
   const faqs = [
-    { q: "Who is the counsellor at Mindshift?", a: "Malika Vasudeva, a Well-being Counsellor with over 5 years of experience in counselling and emotional wellness. She leads Mindshift, her counselling and well-being practice." },
+    { q: "Who is the counsellor at Mindshift?", a: "Malika Vasudeva, a Well-being Counsellor. She leads Mindshift, her counselling and well-being practice." },
     { q: "What are the session fees?", a: `An in-person counselling session is ₹${s.priceClinic}. An online counselling session is ₹${s.priceOnline}.` },
     { q: "Where is the clinic?", a: `${s.addressLine}, ${s.locality} ${s.postalCode}, Uttar Pradesh.` },
     { q: "Do you offer online sessions?", a: "Yes. You can choose an online counselling session when you book." },
@@ -46,6 +42,7 @@ export default async function Home() {
       <section className="hero" data-zone="hero">
         <div className="hero-text">
           <h1><small>Mindshift, led by Malika Vasudeva</small>Counselling &amp; Well-being in Gorakhpur</h1>
+          <p className="exp">5+ years of experience</p>
           <p className="lede">A safe and supportive space to understand yourself better, manage your emotions and deal with life&apos;s challenges.</p>
           <Actions s={s} />
         </div>
@@ -54,15 +51,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="marquee" aria-label="About the practice" style={{ "--dur": `${wins.length * 11}s` } as React.CSSProperties}>
-        <div className="marquee-track">{list()}{list(true)}</div>
-      </section>
-
       <section className="section" id="about" data-zone="about">
         <div className="wrap split">
           <div className="prose-lines">
             <h2 style={{ marginBottom: 24 }}>Meet Malika Vasudeva</h2>
-            <p>Malika Vasudeva is a Well-being Counsellor with over 5 years of experience in counselling and emotional wellness.</p>
+            <p>Malika Vasudeva is a Well-being Counsellor.</p>
             <p>Through her counselling practice, Mindshift, she provides a safe and supportive space for individuals to understand themselves better, manage their emotions and deal with life&apos;s challenges.</p>
             <p>She supports individuals dealing with:</p>
             <ul className="chips" style={{ marginTop: 16 }}>{SUPPORT.map((x) => <li key={x}><span>{x}</span></li>)}</ul>
@@ -73,13 +66,7 @@ export default async function Home() {
 
       <section className="section tint" id="proof" data-zone="feedback">
         <div className="wrap">
-          <div className="head"><h2>Why people trust Malika</h2></div>
-          <div className="trust">
-            <div className="glass"><strong>5+ years</strong><p>of experience in counselling and emotional wellness</p></div>
-            <div className="glass"><strong>Her own clinic</strong><p><a className="link" href={s.mapUrl} target="_blank" rel="noopener" data-track="map">Rama Complex, Kunraghat, Gorakhpur</a></p></div>
-            <div className="glass"><strong>Clear fees</strong><p>₹{s.priceClinic} in person and ₹{s.priceOnline} online, per session</p></div>
-          </div>
-          <h3 style={{ margin: "48px 0 20px" }}>Real messages from her clients</h3>
+          <div className="head"><h2>What clients say</h2></div>
           <div className="proof">
             {PROOF.map(([w, h, alt], i) => <Image key={i} src={`/images/feedback-${i + 1}.webp`} alt={`Client message, in short: ${alt}`} width={w} height={h} sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 400px" />)}
           </div>

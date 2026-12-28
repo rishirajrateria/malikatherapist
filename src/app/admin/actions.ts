@@ -231,7 +231,7 @@ export async function saveSettings(f: FormData): Promise<Result> {
   await patchSettings({
     phone, phone2, whatsapp: wa.slice(1), ...urls, geo, open, close, breakStart, breakEnd, days,
     publicEmail: str(f, "publicEmail"), leadEmail: mails.join(", "), addressLine: str(f, "addressLine", 300), locality: str(f, "locality", 60) || "Gorakhpur", postalCode: str(f, "postalCode", 6),
-    priceClinic: num("priceClinic", 0, 100000), priceOnline: num("priceOnline", 0, 100000), achievements: str(f, "achievements", 3000).replace(/\r/g, ""),
+    priceClinic: num("priceClinic", 0, 100000), priceOnline: num("priceOnline", 0, 100000),
     slotMinutes: num("slotMinutes", 10, 240), gapMinutes: num("gapMinutes", 0, 120), noticeHours: num("noticeHours", 0, 168), daysAhead: num("daysAhead", 1, 120),
     googleVerification: code(str(f, "googleVerification", 300)), bingVerification: code(str(f, "bingVerification", 300)),
   });

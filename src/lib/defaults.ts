@@ -28,8 +28,6 @@ export type Settings = {
   aboutImage: string;
   /** service slug -> uploaded image that replaces the stock one */
   serviceImages: Record<string, string>;
-  /** One per line: "Title | detail" */
-  achievements: string;
   /** Working days, 0 = Sunday */
   days: number[];
   open: string;
@@ -67,13 +65,6 @@ export const DEFAULTS: Settings = {
   clinicImage: "",
   aboutImage: "",
   serviceImages: {},
-  achievements: [
-    "5+ years | In counselling and emotional wellness",
-    "One-to-one sessions | In person in Gorakhpur, or online",
-    "Relationship & marriage counselling | For the people who matter to you",
-    "Stress & anxiety | Support with what feels overwhelming",
-    "Personal growth | Understand yourself better",
-  ].join("\n"),
   days: [1, 2, 3, 4, 5, 6],
   open: "11:00",
   close: "18:00",
